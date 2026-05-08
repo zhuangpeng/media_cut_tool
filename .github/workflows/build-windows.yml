@@ -50,6 +50,12 @@ jobs:
           New-Item -ItemType Directory -Force -Path "output"
           Compress-Archive -Path "dist\音视频截取工具\*" -DestinationPath "output\音视频截取工具_Portable.zip" -Force
 
+      - name: Download Inno Setup Chinese language pack
+        run: |
+          $url = "https://raw.githubusercontent.com/jrsoftware/issrc/main/Files/Languages/ChineseSimp.isl"
+          $dest = "C:\Program Files (x86)\Inno Setup 6\Languages\ChineseSimp.isl"
+          Invoke-WebRequest -Uri $url -OutFile $dest -UseBasicParsing
+
       - name: Create installer with Inno Setup
         run: |
           if (Test-Path "C:\Program Files (x86)\Inno Setup 6\ISCC.exe") {
