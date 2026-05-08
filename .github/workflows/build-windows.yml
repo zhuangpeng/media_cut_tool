@@ -47,6 +47,7 @@ jobs:
 
       - name: Create portable zip
         run: |
+          New-Item -ItemType Directory -Force -Path "output"
           Compress-Archive -Path "dist\音视频截取工具\*" -DestinationPath "output\音视频截取工具_Portable.zip" -Force
 
       - name: Create installer with Inno Setup
