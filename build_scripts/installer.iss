@@ -15,7 +15,6 @@ DefaultDirName={autopf}\{#MyAppName}
 DefaultGroupName={#MyAppName}
 OutputDir=output
 OutputBaseFilename=音视频截取工具_Setup_{#MyAppVersion}
-SetupIconFile=build_scripts\icon.ico
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
