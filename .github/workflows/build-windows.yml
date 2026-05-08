@@ -56,6 +56,18 @@ jobs:
           $dest = "C:\Program Files (x86)\Inno Setup 6\Languages\ChineseSimp.isl"
           Invoke-WebRequest -Uri $url -OutFile $dest -UseBasicParsing
 
+      - name: Prepare installer input paths
+        run: |
+          New-Item -ItemType Directory -Force -Path "build_scripts\dist" | Out-Null
+          if (Test-Path "build_scripts\dist\音视频截取工具") {
+            Remove-Item -Recurse -Force "build_scripts\dist\音视频截取工具"
+          }
+          Copy-Item -Recurse -Force "dist\音视频截取工具" "build_scripts\dist\"
+          Write-Host "Installer source check:"
+          Get-ChildItem "build_scripts\dist\音视频截取工具" | Select-Object -First 5
+          Write-Host "installer.iss [Files] line:"
+          Select-String -Path "build_scripts\installer.iss" -Pattern "^[ ]*Source:" | ForEach-Object { $_.Line }
+
       - name: Create installer with Inno Setup
         run: |
           if (Test-Path "C:\Program Files (x86)\Inno Setup 6\ISCC.exe") {
