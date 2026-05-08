@@ -52,7 +52,7 @@ jobs:
 
       - name: Download Inno Setup Chinese language pack
         run: |
-          $url = "https://raw.githubusercontent.com/jrsoftware/issrc/main/Files/Languages/ChineseSimp.isl"
+          $url = "https://raw.githubusercontent.com/jrsoftware/issrc/main/Files/Languages/Unofficial/ChineseSimplified.isl"
           $dest = "C:\Program Files (x86)\Inno Setup 6\Languages\ChineseSimp.isl"
           Invoke-WebRequest -Uri $url -OutFile $dest -UseBasicParsing
 
