@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(which conda *)",
+      "Read(//Users/mac/miniconda3/bin/**)",
+      "Read(//Users/mac/**)",
+      "Read(//Users/mac/Downloads/**)",
+      "Read(//opt/**)",
+      "Read(//usr/local/**)",
+      "Bash(ffmpeg -version)",
+      "Bash(git init *)",
+      "Bash(git -C /Volumes/kuyu530/code/project/监播/cut_tool/ status)",
+      "Bash(git -C /Volumes/kuyu530/code/project/监播/cut_tool/ log --oneline -5)",
+      "Bash(python -m pytest tests/ -v)",
+      "Bash(python -c \"from ui.main_window import MainWindow; print\\('Import OK'\\)\")",
+      "Bash(python3 -m pytest tests/ -v)",
+      "Bash(pip3 install *)"
+    ]
+  }
+}
